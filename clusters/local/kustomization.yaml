@@ -5,6 +5,7 @@ resources:
   - namespace.yaml
   - secrets/authentik-db.yaml
   - secrets/authentik-secrets.yaml
+  - secrets/ghcr-pull.yaml
   - postgres.yaml
   - redis.yaml
   - authentik.yaml

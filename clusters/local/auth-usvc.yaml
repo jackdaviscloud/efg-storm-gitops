@@ -23,6 +23,8 @@ spec:
       labels:
         app: auth-usvc
     spec:
+      imagePullSecrets:
+        - name: ghcr-pull
       containers:
         - name: auth-usvc
           image: ghcr.io/jackdaviscloud/efg-storm-auth-usvc:latest
