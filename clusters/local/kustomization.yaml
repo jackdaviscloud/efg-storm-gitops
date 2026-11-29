@@ -3,13 +3,8 @@ kind: Kustomization
 namespace: storm
 resources:
   - namespace.yaml
-  - secrets/authentik-db.yaml
-  - secrets/authentik-secrets.yaml
   - secrets/ghcr-pull.yaml
   - secrets/auth-usvc-secrets.yaml
-  - postgres.yaml
-  - redis.yaml
-  - authentik.yaml
   - backend.yaml
   - auth-usvc.yaml
   - gateway.yaml

@@ -5,9 +5,10 @@ Argo CD manifests for the local k3d deployment of Project Storm.
 ## Repository layout
 
 ```text
-argocd/apps/       Argo CD Application definitions
-clusters/local/    Local k3d Kustomize overlay
-components/        Reusable Kubernetes components
+argocd/apps/            Argo CD Application definitions
+clusters/local/         Core Project Storm Kustomize overlay
+clusters/local/authentik Authentik and its data services
+components/             Reusable Kubernetes components
 ```
 
 ## Prerequisites
@@ -31,6 +32,7 @@ kubectl apply -f argocd/apps/efg-storm-local.yaml
 ```
 
 Argo CD will reconcile the `clusters/local` path from this repository.
+Authentik is reconciled separately from `clusters/local/authentik`.
 
 ## Create sealed secrets
 
@@ -54,7 +56,11 @@ kubectl -n storm create secret generic auth-usvc-secrets \
   --dry-run=client -o yaml | kubeseal --format yaml > /tmp/auth-usvc-secrets.yaml
 ```
 
-Commit the resulting `SealedSecret` resources under `clusters/local/secrets/`.
+Commit the resulting `SealedSecret` resources under the paths used by their
+application:
+
+- Authentik secrets: `clusters/local/authentik/secrets/`
+- Storm/auth service secrets: `clusters/local/secrets/`
 The Authentik client must use:
 
 ```text
