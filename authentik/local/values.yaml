@@ -1,5 +1,2 @@
-storm:
-  enabled: false
 authentik:
   enabled: true
-

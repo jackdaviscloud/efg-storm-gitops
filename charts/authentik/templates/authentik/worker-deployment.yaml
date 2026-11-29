@@ -2,25 +2,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: authentik-server
+  name: authentik-worker
   labels:
-    {{- include "efg-storm.labels" . | nindent 4 }}
+    {{- include "authentik.labels" . | nindent 4 }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: authentik-server
+      app: authentik-worker
   template:
     metadata:
       labels:
-        app: authentik-server
+        app: authentik-worker
     spec:
       containers:
         - name: authentik
           image: {{ .Values.authentik.image }}
-          args: ["server"]
-          ports:
-            - containerPort: 9000
+          args: ["worker"]
           env:
             - name: AUTHENTIK_REDIS__HOST
               value: redis

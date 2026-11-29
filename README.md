@@ -6,8 +6,10 @@ Argo CD manifests for the local k3d deployment of Project Storm.
 
 ```text
 argocd/apps/                Argo CD Application definitions
-charts/efg-storm/           Reusable Project Storm Helm chart
-efg-storm/local/             Local environment values
+charts/efg-storm/           Project Storm Helm chart
+charts/authentik/            Authentik Helm chart
+efg-storm/local/             Project Storm environment values
+authentik/local/              Authentik environment values
 clusters/local/secrets/      Local Storm sealed secrets
 clusters/local/authentik/secrets/ Authentik sealed secrets
 ```
@@ -34,9 +36,9 @@ kubectl apply \
   -f argocd/apps/efg-storm-authentik-local.yaml
 ```
 
-Argo CD renders the `charts/efg-storm` chart with environment-specific values.
-The Storm and Authentik workloads are separate Argo CD applications, even though
-they share the same chart.
+Argo CD renders separate `charts/efg-storm` and `charts/authentik` charts with
+environment-specific values. The Storm and Authentik workloads are separate
+Argo CD applications and separate Helm releases.
 
 ## Create sealed secrets
 

@@ -22,13 +22,4 @@ storm:
     sessionValidationCacheTtl: "5"
     dnsResolver: kube-dns.kube-system.svc.cluster.local
 
-authentik:
-  enabled: false
-  host: authentik.localhost
-  image: ghcr.io/goauthentik/server:2026.8.2
-  database:
-    image: postgres:17-alpine
-    storage: 5Gi
-  redis:
-    image: redis:7-alpine
 

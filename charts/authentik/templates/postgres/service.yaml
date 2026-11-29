@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: postgres
   labels:
-    {{- include "efg-storm.labels" . | nindent 4 }}
+    {{- include "authentik.labels" . | nindent 4 }}
 spec:
   selector:
     app: postgres

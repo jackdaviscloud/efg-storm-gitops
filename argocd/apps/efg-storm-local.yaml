@@ -10,6 +10,7 @@ spec:
       targetRevision: main
       path: charts/efg-storm
       helm:
+        releaseName: storm-local
         valueFiles:
           - $values/efg-storm/local/values.yaml
     - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
