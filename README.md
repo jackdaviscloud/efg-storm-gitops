@@ -29,7 +29,9 @@ image pull secret.
 ## Bootstrap Argo CD
 
 ```bash
-kubectl apply -f argocd/apps/efg-storm-local.yaml
+kubectl apply \
+  -f argocd/apps/efg-storm-local.yaml \
+  -f argocd/apps/efg-storm-authentik-local.yaml
 ```
 
 Argo CD renders the `charts/efg-storm` chart with environment-specific values.
