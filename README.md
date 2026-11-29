@@ -5,10 +5,11 @@ Argo CD manifests for the local k3d deployment of Project Storm.
 ## Repository layout
 
 ```text
-argocd/apps/            Argo CD Application definitions
-clusters/local/         Core Project Storm Kustomize overlay
-clusters/local/authentik Authentik and its data services
-components/             Reusable Kubernetes components
+argocd/apps/                Argo CD Application definitions
+charts/efg-storm/           Reusable Project Storm Helm chart
+efg-storm/local/             Local environment values
+clusters/local/secrets/      Local Storm sealed secrets
+clusters/local/authentik/secrets/ Authentik sealed secrets
 ```
 
 ## Prerequisites
@@ -31,8 +32,9 @@ image pull secret.
 kubectl apply -f argocd/apps/efg-storm-local.yaml
 ```
 
-Argo CD will reconcile the `clusters/local` path from this repository.
-Authentik is reconciled separately from `clusters/local/authentik`.
+Argo CD renders the `charts/efg-storm` chart with environment-specific values.
+The Storm and Authentik workloads are separate Argo CD applications, even though
+they share the same chart.
 
 ## Create sealed secrets
 

@@ -5,10 +5,19 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
-    targetRevision: main
-    path: clusters/local
+  sources:
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      path: charts/efg-storm
+      helm:
+        valueFiles:
+          - $values/efg-storm/local/values.yaml
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      ref: values
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      path: clusters/local/secrets
   destination:
     server: https://kubernetes.default.svc
     namespace: storm

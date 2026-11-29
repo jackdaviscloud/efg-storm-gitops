@@ -1,0 +1,34 @@
+storm:
+  enabled: true
+  host: storm.localhost
+  frontendOrigin: http://storm.localhost
+  images:
+    frontend: ghcr.io/jackdaviscloud/efg-storm-fe:latest
+    gateway: ghcr.io/jackdaviscloud/efg-storm-gateway:latest
+    auth: ghcr.io/jackdaviscloud/efg-storm-auth-usvc:latest
+    backend: traefik/whoami:v1.10
+  imagePullSecrets:
+    - ghcr-pull
+  auth:
+    imagePullSecretName: auth-usvc-secrets
+    oidcIssuer: http://authentik.localhost/application/o/storm-development/
+    oidcRedirectUri: http://storm.localhost/api/v1/auth/callback
+    oidcPostLogoutRedirectUri: http://storm.localhost/login
+    oidcScope: openid profile email roles offline_access
+  gateway:
+    backendUrl: http://backend
+    authServiceUrl: http://auth-usvc:3000
+    allowedOrigin: http://storm.localhost
+    sessionValidationCacheTtl: "5"
+    dnsResolver: kube-dns.kube-system.svc.cluster.local
+
+authentik:
+  enabled: false
+  host: authentik.localhost
+  image: ghcr.io/goauthentik/server:2026.8.2
+  database:
+    image: postgres:17-alpine
+    storage: 5Gi
+  redis:
+    image: redis:7-alpine
+
