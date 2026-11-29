@@ -2,6 +2,9 @@ storm:
   enabled: true
   images:
     frontend: ghcr.io/jackdaviscloud/efg-storm-fe:v0.1.4
+  gateway:
+    authServiceUrl: http://auth-usvc.storm.svc.cluster.local:3000
+    backendUrl: http://backend.storm.svc.cluster.local
 authentik:
   enabled: false
 
