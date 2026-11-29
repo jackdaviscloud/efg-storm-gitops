@@ -2,6 +2,10 @@ storm:
   enabled: true
   host: storm.localhost
   frontendOrigin: http://storm.localhost
+  tls:
+    enabled: false
+    secretName: storm-tls
+    clusterIssuer: letsencrypt-prod
   images:
     frontend: ghcr.io/jackdaviscloud/efg-storm-fe:latest
     gateway: ghcr.io/jackdaviscloud/efg-storm-gateway:latest
@@ -16,6 +20,7 @@ storm:
     oidcRedirectUri: http://storm.localhost/api/v1/auth/callback
     oidcPostLogoutRedirectUri: http://storm.localhost/login
     oidcScope: openid profile email roles offline_access
+    allowInsecureHttp: true
   gateway:
     backendUrl: http://backend
     authServiceUrl: http://auth-usvc:3000

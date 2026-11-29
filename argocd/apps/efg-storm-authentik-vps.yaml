@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: efg-storm-authentik-vps
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      path: charts/authentik
+      helm:
+        releaseName: authentik-vps
+        valueFiles:
+          - $values/authentik/vps/values.yaml
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      ref: values
+    - repoURL: https://github.com/jackdaviscloud/efg-storm-gitops.git
+      targetRevision: main
+      path: clusters/vps/authentik/secrets
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: storm
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

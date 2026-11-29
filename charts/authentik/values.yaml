@@ -1,6 +1,10 @@
 authentik:
   enabled: true
   host: authentik.localhost
+  tls:
+    enabled: false
+    secretName: authentik-tls
+    clusterIssuer: letsencrypt-prod
   image: ghcr.io/goauthentik/server:2026.8.2
   database:
     image: postgres:17-alpine

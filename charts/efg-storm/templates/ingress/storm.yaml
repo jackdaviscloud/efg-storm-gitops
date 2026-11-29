@@ -5,8 +5,18 @@ metadata:
   name: storm
   labels:
     {{- include "efg-storm.labels" . | nindent 4 }}
+  {{- if .Values.storm.tls.enabled }}
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.storm.tls.clusterIssuer | quote }}
+  {{- end }}
 spec:
   ingressClassName: traefik
+  {{- if .Values.storm.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.storm.host }}
+      secretName: {{ .Values.storm.tls.secretName }}
+  {{- end }}
   rules:
     - host: {{ .Values.storm.host }}
       http:

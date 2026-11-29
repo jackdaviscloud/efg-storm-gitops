@@ -5,8 +5,18 @@ metadata:
   name: authentik
   labels:
     {{- include "authentik.labels" . | nindent 4 }}
+  {{- if .Values.authentik.tls.enabled }}
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.authentik.tls.clusterIssuer | quote }}
+  {{- end }}
 spec:
   ingressClassName: traefik
+  {{- if .Values.authentik.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.authentik.host }}
+      secretName: {{ .Values.authentik.tls.secretName }}
+  {{- end }}
   rules:
     - host: {{ .Values.authentik.host }}
       http:

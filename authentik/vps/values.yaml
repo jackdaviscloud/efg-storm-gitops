@@ -1,0 +1,7 @@
+authentik:
+  enabled: true
+  host: authentik.jdtv.cloud
+  tls:
+    enabled: true
+    secretName: authentik-tls
+    clusterIssuer: letsencrypt-prod

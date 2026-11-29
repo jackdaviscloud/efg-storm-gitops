@@ -1,0 +1,30 @@
+storm:
+  enabled: true
+  host: storm.jdtv.cloud
+  frontendOrigin: https://storm.jdtv.cloud
+  tls:
+    enabled: true
+    secretName: storm-tls
+    clusterIssuer: letsencrypt-prod
+  images:
+    frontend: ghcr.io/jackdaviscloud/efg-storm-fe:v0.1.4
+    gateway: ghcr.io/jackdaviscloud/efg-storm-gateway:latest
+    auth: ghcr.io/jackdaviscloud/efg-storm-auth-usvc:latest
+    backend: traefik/whoami:v1.10
+  imagePullSecrets:
+    - ghcr-pull
+  auth:
+    imagePullSecretName: auth-usvc-secrets
+    nodeEnv: production
+    oidcIssuer: https://authentik.jdtv.cloud/application/o/storm-development/
+    oidcInternalIssuer: http://authentik-server:9000
+    oidcRedirectUri: https://storm.jdtv.cloud/api/v1/auth/callback
+    oidcPostLogoutRedirectUri: https://storm.jdtv.cloud/login
+    oidcScope: openid profile email roles offline_access
+    allowInsecureHttp: false
+  gateway:
+    backendUrl: http://backend.storm.svc.cluster.local
+    authServiceUrl: http://auth-usvc.storm.svc.cluster.local:3000
+    allowedOrigin: https://storm.jdtv.cloud
+    sessionValidationCacheTtl: "5"
+    dnsResolver: kube-dns.kube-system.svc.cluster.local
