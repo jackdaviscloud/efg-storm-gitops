@@ -12,6 +12,7 @@ storm:
   auth:
     imagePullSecretName: auth-usvc-secrets
     oidcIssuer: http://authentik.localhost/application/o/storm-development/
+    oidcInternalIssuer: http://authentik-server:9000/application/o/storm-development/
     oidcRedirectUri: http://storm.localhost/api/v1/auth/callback
     oidcPostLogoutRedirectUri: http://storm.localhost/login
     oidcScope: openid profile email roles offline_access

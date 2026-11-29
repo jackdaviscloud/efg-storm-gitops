@@ -31,6 +31,8 @@ spec:
               value: {{ .Values.storm.frontendOrigin | quote }}
             - name: OIDC_ISSUER
               value: {{ .Values.storm.auth.oidcIssuer | quote }}
+            - name: OIDC_INTERNAL_ISSUER
+              value: {{ .Values.storm.auth.oidcInternalIssuer | quote }}
             - name: OIDC_REDIRECT_URI
               value: {{ .Values.storm.auth.oidcRedirectUri | quote }}
             - name: OIDC_POST_LOGOUT_REDIRECT_URI
