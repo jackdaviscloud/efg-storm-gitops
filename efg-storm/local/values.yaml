@@ -5,6 +5,8 @@ storm:
   gateway:
     authServiceUrl: http://auth-usvc.storm.svc.cluster.local:3000
     backendUrl: http://backend.storm.svc.cluster.local
+  auth:
+    nodeEnv: development
 authentik:
   enabled: false
 

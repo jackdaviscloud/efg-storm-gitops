@@ -24,7 +24,7 @@ spec:
             - containerPort: 3000
           env:
             - name: NODE_ENV
-              value: production
+              value: {{ .Values.storm.auth.nodeEnv | default "production" | quote }}
             - name: PORT
               value: "3000"
             - name: FRONTEND_ORIGIN
