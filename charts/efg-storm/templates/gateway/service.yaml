@@ -1,0 +1,14 @@
+{{- if .Values.storm.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    {{- include "efg-storm.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: gateway
+  ports:
+    - port: 80
+      targetPort: 80
+{{- end }}

@@ -1,0 +1,14 @@
+{{- if .Values.storm.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels:
+    {{- include "efg-storm.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 80
+      targetPort: 80
+{{- end }}

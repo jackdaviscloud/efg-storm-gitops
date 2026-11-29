@@ -1,0 +1,29 @@
+{{- if .Values.storm.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    {{- include "efg-storm.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      imagePullSecrets:
+        {{- include "efg-storm.imagePullSecrets" . | nindent 8 }}
+      containers:
+        - name: frontend
+          image: {{ .Values.storm.images.frontend }}
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+{{- end }}

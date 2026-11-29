@@ -1,0 +1,64 @@
+{{- if .Values.storm.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-usvc
+  labels:
+    {{- include "efg-storm.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-usvc
+  template:
+    metadata:
+      labels:
+        app: auth-usvc
+    spec:
+      imagePullSecrets:
+        {{- include "efg-storm.imagePullSecrets" . | nindent 8 }}
+      containers:
+        - name: auth-usvc
+          image: {{ .Values.storm.images.auth }}
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            - name: FRONTEND_ORIGIN
+              value: {{ .Values.storm.frontendOrigin | quote }}
+            - name: OIDC_ISSUER
+              value: {{ .Values.storm.auth.oidcIssuer | quote }}
+            - name: OIDC_REDIRECT_URI
+              value: {{ .Values.storm.auth.oidcRedirectUri | quote }}
+            - name: OIDC_POST_LOGOUT_REDIRECT_URI
+              value: {{ .Values.storm.auth.oidcPostLogoutRedirectUri | quote }}
+            - name: OIDC_SCOPE
+              value: {{ .Values.storm.auth.oidcScope | quote }}
+            - name: ALLOW_INSECURE_HTTP
+              value: "true"
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.storm.auth.imagePullSecretName }}
+                  key: OIDC_CLIENT_ID
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.storm.auth.imagePullSecretName }}
+                  key: OIDC_CLIENT_SECRET
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.storm.auth.imagePullSecretName }}
+                  key: SESSION_SECRET
+            - name: INTERNAL_GATEWAY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.storm.auth.imagePullSecretName }}
+                  key: INTERNAL_GATEWAY_SECRET
+{{- end }}

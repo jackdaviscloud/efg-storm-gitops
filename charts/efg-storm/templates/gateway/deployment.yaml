@@ -1,0 +1,41 @@
+{{- if .Values.storm.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    {{- include "efg-storm.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      imagePullSecrets:
+        {{- include "efg-storm.imagePullSecrets" . | nindent 8 }}
+      containers:
+        - name: gateway
+          image: {{ .Values.storm.images.gateway }}
+          ports:
+            - containerPort: 80
+          env:
+            - name: BACKEND_URL
+              value: {{ .Values.storm.gateway.backendUrl | quote }}
+            - name: AUTH_SERVICE_URL
+              value: {{ .Values.storm.gateway.authServiceUrl | quote }}
+            - name: DNS_RESOLVER
+              value: {{ .Values.storm.gateway.dnsResolver | quote }}
+            - name: SESSION_VALIDATION_CACHE_TTL
+              value: {{ .Values.storm.gateway.sessionValidationCacheTtl | quote }}
+            - name: ALLOWED_ORIGIN
+              value: {{ .Values.storm.gateway.allowedOrigin | quote }}
+            - name: INTERNAL_GATEWAY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.storm.auth.imagePullSecretName }}
+                  key: INTERNAL_GATEWAY_SECRET
+{{- end }}
