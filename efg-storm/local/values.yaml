@@ -1,5 +1,7 @@
 storm:
   enabled: true
+  images:
+    frontend: ghcr.io/jackdaviscloud/efg-storm-fe:v0.1.4
 authentik:
   enabled: false
 
